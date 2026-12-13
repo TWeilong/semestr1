@@ -1,0 +1,77 @@
+<h2>Добавить карту</h2>
+
+<form action="/admin/cards/create" method="post">
+    <label>Выбрать карту
+        <select name="id" id="available-card" required>
+        </select>
+    </label>
+    <button type="submit">Добавить карту</button>
+</form>
+
+<h2>Редактировать карту</h2>
+
+<form action="/admin/cards/update" method="post" id="edit-card-form">
+    <label>Карта
+        <select name="id" id="edit-card-id" required>
+        </select>
+    </label>
+
+    <label>Номер карты
+        <input name="number" required pattern="[0-9]{3}/[0-9]{1,3}" title="Формат: 003/194">
+    </label>
+    <label>Название
+        <input name="name" required maxlength="100">
+    </label>
+    <label>Тип
+        <input name="type" required>
+    </label>
+    <label>Стоимость
+        <input name="cost" type="number" min="0">
+    </label>
+    <label>Здоровье
+        <input name="hp" type="number" min="0">
+    </label>
+    <label>Сила
+        <input name="power" type="number" min="0">
+    </label>
+    <label>Улучшение здоровья
+        <input name="upgrade_hp" type="number" min="0">
+    </label>
+    <label>Улучшение силы
+        <input name="upgrade_power" type="number" min="0">
+    </label>
+    <label>Арена
+        <input name="arena">
+    </label>
+    <label>Аспекты
+        <input name="aspect">
+    </label>
+    <label>Черта
+        <input name="trait">
+    </label>
+    <label>Ключевое слово
+        <input name="keyword">
+    </label>
+    <label>Редкость
+        <input name="rarity">
+    </label>
+    <label>Название набора
+        <input name="set_name" required>
+    </label>
+    <label>Категория набора
+        <input name="set_category" required>
+    </label>
+    <button type="submit">Сохранить изменения</button>
+</form>
+
+<h2>Удалить карту</h2>
+
+<form action="/admin/cards/delete" method="post" id="hide-card-form">
+    <label>Выбрать карту
+        <select name="id" id="visible-card" required>
+        </select>
+    </label>
+    <button type="submit">Удалить карту</button>
+</form>
+
+<script src="/admin.js"></script>

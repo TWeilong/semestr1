@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Card List | Star Wars Unlimited</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container main-nav">
+        <a class="brand" href="#">
+            <img src="фото для сайта/Star Wars_ Unlimited logo.svg" alt="Star Wars Unlimited">
+        </a>
+
+        <nav class="main-links" aria-label="Main navigation">
+            <a href="#">Game <i class="chevron"></i></a>
+            <a href="#">Events <i class="chevron"></i></a>
+            <a href="#">News</a>
+            <span class="push"></span>
+            <a href="#"><img src="фото для сайта/⌖.svg" alt="">Store and Event Locator</a>
+            <a href="#"><img src="фото для сайта/▤.svg" alt="">Card Database</a>
+            <a href="#"><img src="фото для сайта/logo Player Portal.svg" alt="">Player Portal</a>
+            <button type="button">English <i class="chevron"></i></button>
+        </nav>
+
+        <button class="menu-button" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main>
+    <nav class="portal-nav">
+        <div class="container portal-links">
+            <a href="#">Overview</a>
+            <a href="#">My Cards</a>
+            <a href="#">My Decks</a>
+            <a class="active" href="#">Card List</a>
+            <a href="#">Build A Deck</a>
+            <a href="#">Featured Decks</a>
+            <a href="#">Leaderboard</a>
+        </div>
+    </nav>
+
+    <section class="title-banner">
+        <div class="container banner-content">
+            <h1>Card List</h1>
+            <a class="build-button" href="#" aria-label="Build A Deck">
+                <img src="фото для сайта/полнаякартинкаduildeckвставьее.svg" alt="Build A Deck">
+            </a>
+        </div>
+    </section>
+
+    <section class="tools">
+        <div class="container tools-row">
+            <label class="search">
+                <span class="search-icon"></span>
+                <input id="card-search" type="search" placeholder="Search..." aria-label="Search">
+            </label>
+
+            <label class="sort">
+                <span>Sort</span>
+                <button type="button">Card Number (Low-High) <i class="chevron"></i></button>
+            </label>
+
+            <button class="filters" type="button">
+                <img src="фото для сайта/logoFilters.svg" alt="">
+                Filters
+            </button>
+        </div>
+    </section>
+
+    <section class="results container">
+        <div class="view-switch" aria-label="View mode">
+            <button class="selected" aria-label="Grid view">
+                <img src="фото для сайта/Frame5.svg" alt="">
+            </button>
+            <button aria-label="List view">
+                <img src="фото для сайта/Frame6.svg" alt="">
+            </button>
+        </div>
+
+        <div class="categories" role="tablist" aria-label="Card category">
+            <button class="selected" role="tab" aria-selected="true" data-category="leaders">
+                Leaders <span id="leader-count">0</span>
+            </button>
+            <button role="tab" aria-selected="false" data-category="bases">
+                Bases <span id="base-count">0</span>
+            </button>
+            <button role="tab" aria-selected="false" data-category="other">
+                Units, Events &amp; Upgrades <span id="other-count">0</span>
+            </button>
+        </div>
+
+        <div class="card-grid" aria-label="Cards">
+            {{#if HasCards}}
+                {{#each Cards}}
+                <article class="card"
+                         data-number="{{Number}}"
+                         data-name="{{Name}}"
+                         data-type="{{Type}}"></article>
+                {{/each}}
+            {{else}}
+                <p>No cards found.</p>
+            {{/if}}
+        </div>
+        <div>
+
+            <span>Results: <b id="result-count">{{ResultCount}}</b></span>
+        </div>
+
+    </section>
+</main>
+
+<div class="card-modal" id="card-modal" hidden>
+    <div class="card-modal__scrim"></div>
+    <section class="card-modal__dialog" role="dialog" aria-modal="true"
+             aria-labelledby="card-modal-title" tabindex="-1">
+        <header class="card-modal__header">
+            <div>
+                <h2 id="card-modal-title"></h2>
+                <p id="card-modal-subtitle" hidden></p>
+            </div>
+            <div class="card-modal__actions">
+                <button class="card-modal__copy" type="button" aria-disabled="true"> &nbsp; Copy link</button>
+                <button class="card-modal__close" id="card-modal-close" type="button" aria-label="Close">×</button>
+            </div>
+        </header>
+
+        <div class="card-modal__layout">
+            <div class="card-modal__visual">
+                <img id="card-modal-image" alt="">
+                <div class="card-modal__side-switch" aria-hidden="true">
+                    <button class="selected" type="button" tabindex="-1">Front</button>
+                    <button type="button" tabindex="-1">Back</button>
+                </div>
+                <div class="card-modal__set-display">
+                    <span id="card-modal-category"></span>
+                    <em id="card-modal-set"></em>
+                    <span class="chevron"></span>
+                </div>
+            </div>
+
+            <div class="card-modal__details">
+                <div class="card-modal__tabs" aria-hidden="true">
+                    <button class="selected" type="button" tabindex="-1">Card information</button>
+                    <button type="button" tabindex="-1">Add to collection</button>
+                </div>
+                <p class="card-modal__rules" id="card-modal-rules" hidden></p>
+                <dl class="card-modal__properties" id="card-modal-properties"></dl>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <img class="footer-logo" src="фото для сайта/Star Wars_ Unlimited logo.svg" alt="Star Wars Unlimited">
+
+        <div>
+            <h2>Resources</h2>
+            <a href="#">For Retailers</a>
+            <a href="#">Marketing Materials</a>
+            <a href="#">Who We Are</a>
+            <a href="#">Code of Conduct</a>
+            <a href="#">Support</a>
+        </div>
+
+        <div>
+            <h2>Legal</h2>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms Of Use</a>
+            <a href="#">Edit Tracking Preferences</a>
+            <a href="#">Legal Information</a>
+        </div>
+
+        <p>© &amp; ™ Lucasfilm Ltd.<br>© 2025 Fantasy Flight Publishing, Inc. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+        const cardGrid = document.querySelector(".card-grid");
+        const resultCount = document.querySelector("#result-count");
+        const searchInput = document.querySelector("#card-search");
+        const categoryButtons = document.querySelectorAll(".categories [data-category]");
+        const categoryCounts = { leaders: 0, bases: 0, other: 0 };
+        let activeCategory = "leaders";
+        let currentCards = Array.from(cardGrid.querySelectorAll(".card[data-number]"))
+            .map(article => ({
+                Number: article.dataset.number,
+                Name: article.dataset.name,
+                Type: article.dataset.type
+            }));
+        let timer;
+
+        function getCategory(typeValue) {
+            const type = (typeValue || "").toLowerCase();
+
+            if (type.includes("leader")) {
+                return "leaders";
+            }
+
+            if (type.includes("base")) {
+                return "bases";
+            }
+
+            return "other";
+        }
+
+        function renderCards(cards) {
+            cardGrid.classList.toggle("card-grid--units", activeCategory === "other");
+            const visibleCards = cards.filter(card =>
+                getCategory(card.Type) === activeCategory);
+
+            resultCount.textContent = visibleCards.length;
+            cardGrid.replaceChildren();
+
+            if (visibleCards.length === 0) {
+                cardGrid.textContent = "No cards found.";
+                return;
+            }
+
+            for (const card of visibleCards) {
+                const article = document.createElement("article");
+                const image = document.createElement("img");
+
+                article.className = getCategory(card.Type) === "other"
+                    ? "card card--portrait"
+                    : "card";
+                article.tabIndex = 0;
+                article.setAttribute("role", "button");
+                article.setAttribute("aria-label", `Open ${card.Name}`);
+                image.src = card.HasStoredImage
+                    ? `/api/cards/${card.Id}/image`
+                    : card.Number
+                        ? `cards/${card.Number.replaceAll("/", "-")}.webp`
+                        : "";
+                image.alt = `${card.Name} — ${card.Type}`;
+
+                const deliverDetails = () => {
+                    document.dispatchEvent(new CustomEvent("card-modal:open", {
+                        detail: { card, imageSrc: image.src }
+                    }));
+                };
+
+                article.addEventListener("click", deliverDetails);
+                article.addEventListener("keydown", event => {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        deliverDetails();
+                    }
+                });
+                image.addEventListener("error", () => image.remove());
+
+                article.append(image);
+                cardGrid.append(article);
+            }
+        }
+
+        for (const card of currentCards) {
+            categoryCounts[getCategory(card.Type)]++;
+        }
+
+        document.querySelector("#leader-count").textContent = categoryCounts.leaders;
+        document.querySelector("#base-count").textContent = categoryCounts.bases;
+        document.querySelector("#other-count").textContent = categoryCounts.other;
+
+        categoryButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                activeCategory = button.dataset.category;
+
+                categoryButtons.forEach(categoryButton => {
+                    const isSelected = categoryButton === button;
+                    categoryButton.classList.toggle("selected", isSelected);
+                    categoryButton.setAttribute("aria-selected", isSelected);
+                });
+
+                renderCards(currentCards);
+            });
+        });
+
+        renderCards(currentCards);
+
+        async function loadCards(search = "") {
+        try {
+        const address = "/api/cards?q=" + encodeURIComponent(search);
+        const response = await fetch(address);
+
+        if (!response.ok) {
+        throw new Error("Не удалось получить карточки");
+    }
+
+        currentCards = await response.json();
+        renderCards(currentCards);
+    } catch (error) {
+        cardGrid.textContent = "Не удалось загрузить карточки";
+        console.error(error);
+    }
+    }
+
+        searchInput.addEventListener("input", () => {
+        clearTimeout(timer);
+
+        timer = setTimeout(() => {
+        loadCards(searchInput.value);
+    }, 300);
+    });
+
+        loadCards(searchInput.value);
+
+</script>
+<script src="/open-card.js"></script>
+</body>
+</html>
